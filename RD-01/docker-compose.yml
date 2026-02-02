@@ -12,7 +12,7 @@ services:
       - "6379:6379"
     restart: unless-stopped
     healthcheck:
-      test: ["redis-cli", "ping"]
+      test: [Contenido para Redis]
       interval: 5s
       timeout: 3s
       retries: 3

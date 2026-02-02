@@ -1,14 +1,14 @@
 #!/bin/bash
-# Lab Validation Script for Introducción a Redis (ClickOps)
+# Lab Validation Script for Introducción a Redis (CLI)
 # Module ID: RD-01
 # Diataxis Type: explanation
 # Difficulty: beginner
-# Approach: ClickOps
+# Approach: CLI
 
 set -e
 
 echo "======================================"
-echo "Lab Validation: RD-01 (ClickOps)"
+echo "Lab Validation: RD-01 (CLI)"
 echo "======================================"
 echo ""
 
@@ -43,10 +43,10 @@ warn() {
 # ============================================
 echo "1. Checking lab structure..."
 
-if [ -d "screenshots" ]; then
-    pass "screenshots/ directory exists"
+if [ -d "commands" ]; then
+    pass "commands/ directory exists"
 else
-    fail "screenshots/ directory not found"
+    fail "commands/ directory not found"
 fi
 
 if [ -f "README.md" ]; then
@@ -64,29 +64,43 @@ fi
 echo ""
 
 # ============================================
-# 2. Screenshot Validation
+# 2. Script Validation
 # ============================================
-echo "2. Checking screenshots..."
+echo "2. Checking CLI scripts..."
 
-SCREENSHOT_COUNT=$(find screenshots -name "*.png" -o -name "*.jpg" 2>/dev/null | wc -l)
-if [ "$SCREENSHOT_COUNT" -gt 0 ]; then
-    pass "Found $SCREENSHOT_COUNT screenshot(s)"
+SCRIPT_COUNT=$(find commands -name "*.sh" 2>/dev/null | wc -l)
+if [ "$SCRIPT_COUNT" -gt 0 ]; then
+    pass "Found $SCRIPT_COUNT CLI script(s)"
 else
-    warn "No screenshots found in screenshots/"
+    fail "No CLI scripts found in commands/"
 fi
 
-# Check for key screenshots referenced in README
-if [ -f "README.md" ]; then
-    MISSING_SCREENSHOTS=0
-    for img in $(grep -oE 'screenshots/[a-zA-Z0-9_]+\.(png|jpg)' README.md 2>/dev/null || true); do
-        if [ ! -f "$img" ]; then
-            warn "Missing screenshot: $img"
-            ((MISSING_SCREENSHOTS++))
+# Check for syntax errors in scripts
+SYNTAX_ERRORS=0
+for script in commands/*.sh; do
+    if [ -f "$script" ]; then
+        if ! bash -n "$script" 2>/dev/null; then
+            warn "Syntax error in: $script"
+            ((SYNTAX_ERRORS++))
         fi
-    done
-    if [ "$MISSING_SCREENSHOTS" -eq 0 ]; then
-        pass "All referenced screenshots exist"
     fi
+done
+
+if [ "$SYNTAX_ERRORS" -eq 0 ]; then
+    pass "All scripts have valid syntax"
+fi
+
+# Check scripts are executable
+NON_EXECUTABLE=0
+for script in commands/*.sh; do
+    if [ -f "$script" ] && [ ! -x "$script" ]; then
+        warn "Script not executable: $script"
+        ((NON_EXECUTABLE++))
+    fi
+done
+
+if [ "$NON_EXECUTABLE" -eq 0 ]; then
+    pass "All scripts are executable"
 fi
 
 echo ""
@@ -99,6 +113,13 @@ echo "3. Checking AWS resources..."
 CLUSTER_ID="RD-01-cluster"
 
 if command -v aws &> /dev/null; then
+    # Check AWS CLI configuration
+    if aws sts get-caller-identity &> /dev/null; then
+        pass "AWS credentials configured"
+    else
+        fail "AWS credentials not configured"
+    fi
+
     # Check if cluster exists
     CLUSTER_STATUS=$(aws elasticache describe-cache-clusters \
         --cache-cluster-id "$CLUSTER_ID" \
@@ -108,12 +129,26 @@ if command -v aws &> /dev/null; then
     if [ "$CLUSTER_STATUS" = "available" ]; then
         pass "ElastiCache cluster '$CLUSTER_ID' is available"
     elif [ "$CLUSTER_STATUS" = "NOT_FOUND" ]; then
-        warn "ElastiCache cluster '$CLUSTER_ID' not found"
+        warn "ElastiCache cluster '$CLUSTER_ID' not found (may not have been created yet)"
     else
         warn "ElastiCache cluster status: $CLUSTER_STATUS"
     fi
 else
-    warn "AWS CLI not available, skipping resource check"
+    fail "AWS CLI not available"
+fi
+
+echo ""
+
+# ============================================
+# 4. TODO Completion Check
+# ============================================
+echo "4. Checking TODO completion..."
+
+TODO_COUNT=$(grep -r "# TODO:" commands/*.sh 2>/dev/null | wc -l || echo "0")
+if [ "$TODO_COUNT" -gt 0 ]; then
+    warn "Found $TODO_COUNT TODO item(s) still to complete"
+else
+    pass "All TODO items completed"
 fi
 
 echo ""

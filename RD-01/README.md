@@ -29,14 +29,14 @@ Al completar este laboratorio, seras capaz de:
 
 Antes de comenzar, asegurate de entender estos conceptos fundamentales:
 
-### Concepto 1: [PLACEHOLDER]
-[Explicacion breve del primer concepto clave]
+### Concepto 1: Almacenamiento en memoria
+Redis almacena datos directamente en RAM, proporcionando latencias de microsegundos para operaciones de lectura y escritura.
 
-### Concepto 2: [PLACEHOLDER]
-[Explicacion breve del segundo concepto clave]
+### Concepto 2: Estructuras de datos Redis
+Redis soporta estructuras como strings, hashes, lists, sets y sorted sets, permitiendo modelar datos complejos de forma eficiente.
 
-### Concepto 3: [PLACEHOLDER]
-[Explicacion breve del tercer concepto clave]
+### Concepto 3: Persistencia y replicacion
+Redis ofrece opciones de persistencia (RDB, AOF) y replicacion maestro-replica para garantizar durabilidad y alta disponibilidad.
 
 > **Nota de Compliance**: PCI-DSS awareness, Data residency (Mexico - us-east-1 or local)
 
@@ -46,12 +46,23 @@ Antes de comenzar, asegurate de entender estos conceptos fundamentales:
 
 ### Escenario del Mundo Real
 
-[Descripcion del escenario empresarial que motiva este laboratorio]
+Como DBA Cloud / Consultor SysOps Cloud / Líder de Operaciones Cloud en Servicios Financieros / Banca / Telecomunicaciones, enfrentas el desafio de mejorar el rendimiento de aplicaciones criticas que consultan frecuentemente la base de datos.
+Los tiempos de respuesta actuales afectan la experiencia del usuario y la eficiencia operativa.
+Implementar Redis como capa de cache reducira la latencia de consultas frecuentes de segundos a milisegundos,
+mejorando significativamente el rendimiento del sistema.
 
 ### Arquitectura
 
 ```
-[Diagrama ASCII o referencia a diagrama]
+
++-------------+     +------------------+     +----------+
+| Application | --> | ElastiCache      | --> | Database |
+|   Server    |     | (Redis Cluster)  |     | (RDS)    |
++-------------+     +------------------+     +----------+
+       |                    |
+       |    Cache Hit       |
+       +<-------------------+
+
 ```
 
 ### Prerrequisitos
@@ -66,26 +77,26 @@ Antes de comenzar, asegurate de entender estos conceptos fundamentales:
 
 Antes de tu tarea, veamos un ejemplo similar con capturas de pantalla.
 
-### Paso 1: [Primer paso del ejemplo]
+### Paso 1: Acceder al panel de ElastiCache
 
 ![Paso 1](screenshots/example_step_1.png)
 
-**Que hacer**: [Descripcion de la accion]
-**Donde**: [Menu > Submenu > Opcion]
+**Que hacer**: Inicia sesion en la consola de AWS y navega al servicio ElastiCache
+**Donde**: AWS Console > Services > ElastiCache
 
-### Paso 2: [Segundo paso del ejemplo]
+### Paso 2: Navegar a la lista de caches Redis
 
 ![Paso 2](screenshots/example_step_2.png)
 
-**Que hacer**: [Descripcion de la accion]
-**Donde**: [Menu > Submenu > Opcion]
+**Que hacer**: Haz clic en 'Redis OSS' en el menu lateral para ver los caches existentes
+**Donde**: ElastiCache > Recursos > Caches de Redis OSS
 
-### Paso 3: [Tercer paso del ejemplo]
+### Paso 3: Explorar opciones de configuracion
 
 ![Paso 3](screenshots/example_step_3.png)
 
-**Que hacer**: [Descripcion de la accion]
-**Resultado esperado**: [Lo que deberias ver en pantalla]
+**Que hacer**: Revisa las opciones de configuracion disponibles para crear un nuevo cache
+**Resultado esperado**: El panel principal de ElastiCache mostrando opciones para Redis y Memcached
 
 ---
 
@@ -93,10 +104,10 @@ Antes de tu tarea, veamos un ejemplo similar con capturas de pantalla.
 
 Ahora es tu turno. Sigue las instrucciones visuales para completar el ejercicio.
 
-### Paso 1: [Primera tarea]
+### Paso 1: Explorar el dashboard de ElastiCache
 
 1. Navega a **AWS Console > ElastiCache**
-2. Haz clic en **[Boton/Enlace]**
+2. Haz clic en **Caches de Redis OSS**
 3. Completa los campos segun la imagen:
 
 ![Tarea Paso 1](screenshots/task_step_1.png)
@@ -104,18 +115,18 @@ Ahora es tu turno. Sigue las instrucciones visuales para completar el ejercicio.
 | Campo | Valor |
 |-------|-------|
 | Nombre | `RD-01-cluster` |
-| Tipo | [Valor] |
+| Tipo | cache.t3.micro |
 
-### Paso 2: [Segunda tarea]
+### Paso 2: Identificar componentes de Redis
 
-1. [Instruccion con referencia visual]
-2. [Instruccion con referencia visual]
+1. Observa en la captura donde se encuentra el boton de creacion
+2. Compara tu pantalla con la imagen para verificar la navegacion correcta
 
 ![Tarea Paso 2](screenshots/task_step_2.png)
 
-### Paso 3: [Tercera tarea]
+### Paso 3: Revisar opciones de creacion de cache
 
-1. [Instruccion con referencia visual]
+1. Identifica los campos resaltados en la captura de pantalla
 2. Verifica el resultado comparando con la imagen:
 
 ![Tarea Paso 3](screenshots/task_step_3.png)
