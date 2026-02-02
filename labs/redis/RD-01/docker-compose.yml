@@ -1,0 +1,18 @@
+# docker-compose.yml for RD-01 lab (ClickOps approach)
+# Usage: docker-compose up -d
+#
+# This file enables local development without GitHub Codespaces.
+# The service configuration matches the devcontainer bootstrap.sh.
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis-lab
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    healthcheck:
+      test: ["redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
