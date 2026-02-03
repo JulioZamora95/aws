@@ -145,19 +145,22 @@ Ahora explorarás las características de Redis en la consola AWS para responder
 
 1. En el panel izquierdo, haz clic en **Cachés de Redis OSS**
 2. Haz clic en **Crear caché**
-3. Selecciona motor **Redis OSS** y opción **Caché basada en nodos** para ver todas las opciones
+
+> **Nota**: Al hacer clic en "Crear caché" desde Redis OSS, aparecerá un modal promocional de Valkey titulado "Descubra Valkey: menor costo, misma compatibilidad". Haz clic en **"Continúe con Redis OSS"** para continuar con el laboratorio.
+
+3. Selecciona motor **Redis OSS** (ya seleccionado). Nota que **Sin servidor** está seleccionado por defecto - cámbialo a **Caché basada en nodos** para ver todas las opciones de configuración
 
 ![Explorar opciones Redis](screenshots/task_step_2.png)
 
 Observa y anota:
 - Motores disponibles (Valkey, Memcached, Redis OSS)
 - Opciones de implementación (Sin servidor vs Caché basada en nodos)
-- Tipos de nodo disponibles (cache.t4g.micro, cache.t4g.small, cache.r7g.large, etc.)
+- Configuraciones predefinidas: Producción (cache.r7g.xlarge), Desarrollo/Pruebas (cache.r7g.large), Demostración (cache.t4g.micro)
 - Opciones de replicación (Multi-AZ, número de réplicas)
 
 ### Paso 3: Examinar configuración avanzada
 
-1. En el wizard de creación, expande la sección **Configuración predeterminada**
+1. En el wizard de creación, usando el método **Creación sencilla**, expande la sección **Ver la configuración predeterminada**
 2. Observa las opciones de **Copias de seguridad** (backups automáticos)
 3. Nota las opciones de cifrado, grupos de seguridad y mantenimiento
 
@@ -169,6 +172,8 @@ Preguntas a responder:
 - ¿Qué es un grupo de subredes y por qué es necesario?
 
 > **Nota técnica**: AWS ElastiCache usa snapshots RDB para los backups automáticos. La opción AOF (Append Only File) se configura mediante Parameter Groups para mayor durabilidad.
+
+> **Versión**: La versión actual de Redis OSS en ElastiCache es 7.1.
 
 ### Validacion Visual
 
