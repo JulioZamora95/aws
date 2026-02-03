@@ -82,9 +82,12 @@ Es fin de quincena y millones de usuarios abren la app del banco para consultar 
 
 ### Prerrequisitos
 
-- Cuenta AWS con permisos de administrador
+- Cuenta AWS con usuario `lab-student-elasticache` (permisos restringidos para labs)
+- Región: **us-east-1** (Norte de Virginia) - obligatorio
 - Navegador web moderno (Chrome/Firefox recomendado)
 - Conocimiento basico de navegacion en AWS Console
+
+> **Nota**: El usuario de lab tiene permisos para crear clusters con nodos pequeños (t3, t4g) pero NO puede crear cachés Serverless ni usar nodos grandes (r6g, r7g, m6g).
 
 ---
 
@@ -106,17 +109,18 @@ En este laboratorio exploratorio, navegaremos por la consola AWS ElastiCache par
 **Que hacer**: Observar el dashboard principal que muestra clusters Redis y Memcached
 **Donde**: ElastiCache > Dashboard
 
-Notar las secciones:
-- **Redis clusters**: Clusters con replicación y persistencia
-- **Memcached clusters**: Clusters de caché simple
-- **Global datastores**: Replicación cross-region
+Notar las secciones en el panel izquierdo:
+- **Cachés de Redis OSS**: Clusters con replicación y persistencia
+- **Cachés de Memcached**: Clusters de caché simple
+- **Cachés de Valkey**: Nueva opción compatible con Redis (recomendado por AWS)
+- **Almacenes de datos globales**: Replicación cross-region
 
 ### Paso 3: Ver opciones de creación de cluster
 
 ![Opciones de cluster](screenshots/example_step_3.png)
 
-**Que hacer**: Hacer clic en "Create" para ver las opciones de configuración
-**Resultado esperado**: Ver las opciones de "Design your own cache" y "Easy create"
+**Que hacer**: Hacer clic en "Crear caché" para ver las opciones de configuración
+**Resultado esperado**: Ver las opciones de Motor (Valkey, Memcached, Redis OSS) y Opción de implementación (Sin servidor, Caché basada en nodos)
 
 ---
 
@@ -139,29 +143,32 @@ Ahora explorarás las características de Redis en la consola AWS para responder
 
 ### Paso 2: Explorar opciones de Redis
 
-1. En el panel izquierdo, haz clic en **Redis clusters**
-2. Haz clic en **Create Redis cluster**
-3. Selecciona **Design your own cache** para ver todas las opciones
+1. En el panel izquierdo, haz clic en **Cachés de Redis OSS**
+2. Haz clic en **Crear caché**
+3. Selecciona motor **Redis OSS** y opción **Caché basada en nodos** para ver todas las opciones
 
 ![Explorar opciones Redis](screenshots/task_step_2.png)
 
 Observa y anota:
-- Modos de cluster disponibles (Cluster mode enabled/disabled)
-- Tipos de nodo disponibles (cache.t3.micro, cache.r6g.large, etc.)
+- Motores disponibles (Valkey, Memcached, Redis OSS)
+- Opciones de implementación (Sin servidor vs Caché basada en nodos)
+- Tipos de nodo disponibles (cache.t4g.micro, cache.t4g.small, cache.r7g.large, etc.)
 - Opciones de replicación (Multi-AZ, número de réplicas)
 
-### Paso 3: Examinar configuración de persistencia
+### Paso 3: Examinar configuración avanzada
 
-1. En la configuración del cluster, busca la sección **Backup**
-2. Observa las opciones de backup automático (RDB snapshots)
-3. Nota la opción de "Enable automatic backups"
+1. En el wizard de creación, expande la sección **Configuración predeterminada**
+2. Observa las opciones de **Copias de seguridad** (backups automáticos)
+3. Nota las opciones de cifrado, grupos de seguridad y mantenimiento
 
-![Configuración de persistencia](screenshots/task_step_3.png)
+![Configuración avanzada](screenshots/task_step_3.png)
 
 Preguntas a responder:
-- ¿Cuántos días de retención están disponibles?
-- ¿Cuál es la ventana de backup por defecto?
-- ¿Qué pasa si deshabilitas backups?
+- ¿Cuántos días de retención de backups están disponibles?
+- ¿Qué opciones de cifrado ofrece ElastiCache?
+- ¿Qué es un grupo de subredes y por qué es necesario?
+
+> **Nota técnica**: AWS ElastiCache usa snapshots RDB para los backups automáticos. La opción AOF (Append Only File) se configura mediante Parameter Groups para mayor durabilidad.
 
 ### Validacion Visual
 
